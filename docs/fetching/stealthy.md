@@ -55,6 +55,15 @@ playwright install chrome
 
 Use `RemoteSession` or `AsyncRemoteSession` to connect to an already-running browser through the [Chrome DevTools Protocol](https://chromedevtools.github.io/devtools-protocol/). Pass a WebSocket endpoint (`ws://`/`wss://`) or an HTTP endpoint such as `http://localhost:9222` as `cdp_url`. These are session classes only. `StealthySession` and `StealthyFetcher` do not accept `cdp_url`.
 
+Managed browser providers may issue a complete authenticated `wss://` URL. Keep that URL in an environment variable so its query token does not appear in source code or shell history. For example, [Cloudbrowser's connection guide](https://cloudbrowser.tv/docs/connections) shows how to create one of these endpoints:
+
+```python
+import os
+
+with RemoteSession(cdp_url=os.environ["CLOUDBROWSER_CDP_URL"]) as session:
+    page = session.fetch("https://example.com")
+```
+
 These classes inherit from `StealthySession` and `AsyncStealthySession`, respectively, so all their options and features, including Cloudflare solving with `solve_cloudflare=True`, work as usual except for the browser launch and context limits below.
 
 ```python
